@@ -1,0 +1,44 @@
+const int ledA = 13;
+const int ledB = 12;
+const int ledC = 11;
+const int ledD = 10;
+
+void setLEDs(int a, int b, int c, int d) {
+  digitalWrite(ledA, a);
+  digitalWrite(ledB, b);
+  digitalWrite(ledC, c);
+  digitalWrite(ledD, d);
+}
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(ledA, OUTPUT);
+  pinMode(ledB, OUTPUT);
+  pinMode(ledC, OUTPUT);
+  pinMode(ledD, OUTPUT);
+
+  setLEDs(LOW, LOW, LOW, LOW);
+}
+
+void loop() {
+  if (Serial.available() > 0) {
+    char cmd = Serial.read();
+
+    switch (cmd) {
+      case 'M':
+        setLEDs(HIGH, HIGH, HIGH, HIGH); // 1, 1, 1, 1
+        break;
+      case 'L':
+        setLEDs(LOW, HIGH, LOW, HIGH);   // 0, 1, 0, 1
+        break;
+      case 'R':
+        setLEDs(HIGH, LOW, HIGH, LOW);   // 1, 0, 1, 0
+        break;
+      case 'S':
+      case '0':
+        setLEDs(LOW, LOW, LOW, LOW);     // 0, 0, 0, 0
+        break;
+    }
+  }
+}
