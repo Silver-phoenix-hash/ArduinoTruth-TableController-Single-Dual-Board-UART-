@@ -1,0 +1,35 @@
+const int btnM = 6;
+const int btnL = 7;
+const int btnR = 8;
+const int btnS = 9;
+
+char lastSent = '\0';
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(btnM, INPUT_PULLUP);
+  pinMode(btnL, INPUT_PULLUP);
+  pinMode(btnR, INPUT_PULLUP);
+  pinMode(btnS, INPUT_PULLUP);
+}
+
+void loop() {
+  char currentState = '0'; // Idle / no button pressed
+
+  if (digitalRead(btnM) == LOW) {
+    currentState = 'M';
+  } else if (digitalRead(btnL) == LOW) {
+    currentState = 'L';
+  } else if (digitalRead(btnR) == LOW) {
+    currentState = 'R';
+  } else if (digitalRead(btnS) == LOW) {
+    currentState = 'S';
+  }
+
+  if (currentState != lastSent) {
+    Serial.write(currentState);
+    lastSent = currentState;
+    delay(50); // Debounce
+  }
+}
